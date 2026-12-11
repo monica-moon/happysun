@@ -103,6 +103,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .preview-bar button { background: none; border: 0; color: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; padding: 2px 8px; opacity: .8; }
 .preview-bar[hidden] { display: none; }
 
+/* ---------- Mockup watermark (remove this block for the live site) ---------- */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='260'%3E%3Ctext x='220' y='130' text-anchor='middle' transform='rotate(-22 220 130)' font-family='Arial Rounded MT Bold, Helvetica Neue, Arial, sans-serif' font-size='21' font-weight='700' letter-spacing='1' fill='%232E3A3F' fill-opacity='.075'%3EMockup by NextGen Lab%3C/text%3E%3C/svg%3E");
+  background-size: 440px 260px;
+}
+@media (max-width: 560px) { body::after { background-size: 330px 195px; } }
+@media print { body::after { position: absolute; } }
+
 /* ---------- Nav ---------- */
 .nav { position: sticky; top: 0; z-index: 100; background: var(--cream); transition: box-shadow .25s ease; }
 .nav.is-stuck { box-shadow: 0 10px 30px -22px rgba(46, 58, 63, .55); }
